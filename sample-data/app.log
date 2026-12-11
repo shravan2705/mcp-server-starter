@@ -1,0 +1,10 @@
+2026-12-10 09:58:01 INFO  checkout-api started on :8080 (version 2.4.1)
+2026-12-10 09:58:02 INFO  connected to redis at cache:6379
+2026-12-10 10:02:17 INFO  POST /orders 201 84ms
+2026-12-10 10:04:40 WARN  db pool: 18/20 connections in use
+2026-12-10 10:05:12 WARN  db pool: 20/20 connections in use, requests waiting
+2026-12-10 10:05:13 ERROR POST /orders 503 timeout acquiring db connection after 5000ms
+2026-12-10 10:05:14 ERROR POST /orders 503 timeout acquiring db connection after 5000ms
+2026-12-10 10:05:20 ERROR POST /payments 503 timeout acquiring db connection after 5000ms
+2026-12-10 10:06:02 INFO  slow query (4.8s): SELECT * FROM orders WHERE status='pending' -- missing index on status
+2026-12-10 10:07:45 WARN  error rate 31% over last 5m (threshold 5%)
