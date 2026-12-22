@@ -14,6 +14,13 @@ It's checked against the official MCP TypeScript SDK client, so any MCP client c
 | **Resources** | `notes://all`: every saved note, as JSON |
 | **Prompts** | `incident-summary`: turns a log file into Cause / Impact / Next steps |
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="Claude, the MCP client, sends JSON-RPC over stdin and stdout to the server. The server checks the arguments and path allow-list, then runs one of five tools. Path traversal is refused.">
+</picture>
+
 ## How MCP works, in 30 seconds
 
 ```
@@ -95,6 +102,15 @@ An MCP tool runs on your machine with your permissions, so this server shows the
 - **Tool errors are not crashes:** bad arguments return `isError: true` so the model can correct itself, and the server keeps running.
 - **Read-only hints:** read-only tools carry `annotations.readOnlyHint`, so clients can auto-approve them and ask about the rest.
 - **Bounded output:** `tail_file` caps at 500 lines, so one call can't flood the model's context.
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI02 Tool Misuse** | File reads are limited to one allowed folder, and bad arguments return an error instead of crashing | `test_path_traversal_is_blocked`, `test_bad_arguments_are_a_tool_error_not_a_crash` | `check_port` can probe any host the machine can reach |
+| **ASI04 Agentic Supply Chain Vulnerabilities** | No dependencies, so there is little third-party code to trust | standard library imports only | Clients can't verify who published the server |
 
 ## Files
 
