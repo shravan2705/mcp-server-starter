@@ -8,6 +8,15 @@ Claude can check ports, read logs, look at disk space and keep ops notes.
 
 It's checked against the official MCP TypeScript SDK client, so any MCP client can use it.
 
+**Try it now** (Python 3.9+, nothing to install):
+
+```bash
+git clone https://github.com/shravan2705/mcp-server-starter && cd mcp-server-starter
+python3 client/demo_client.py
+```
+
+A small client starts the server, lists its tools and calls them, and prints what happens.
+
 | | What it offers |
 |---|---|
 | **Tools** | `check_port`, `disk_usage`, `tail_file`, `add_note`, `search_notes` |
